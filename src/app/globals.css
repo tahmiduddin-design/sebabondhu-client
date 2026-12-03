@@ -1,26 +1,20 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@plugin "daisyui" {
+  themes: forest --default, emerald;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+[data-theme="forest"] {
+  --color-base-100: #06140e;
+  --color-base-200: #0c2218;
+  --color-base-300: #143627;
+  --color-primary: #22c55e;
+  --color-primary-content: #04120a;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+[data-theme="emerald"] {
+  --color-base-100: #f4fbf7;
+  --color-base-200: #ffffff;
+  --color-base-300: #dcfce7;
+  --color-primary: #059669;
+  --color-primary-content: #ffffff;
 }
