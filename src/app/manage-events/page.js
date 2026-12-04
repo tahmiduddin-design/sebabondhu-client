@@ -78,6 +78,16 @@ export default function ManageEventsPage() {
       eventDate: form.eventDate.value,
     };
 
+    if (!updated.title || !updated.description || !updated.thumbnail || !updated.location || !updated.eventDate) {
+      toast.error("Please fill in all fields");
+      return;
+    }
+
+    if (updated.eventDate < minDate) {
+      toast.error("Event date must be in the future");
+      return;
+    }
+
     const token = localStorage.getItem("access-token");
     try {
       const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/events/${editingEvent._id}`, {
@@ -107,46 +117,56 @@ export default function ManageEventsPage() {
         <h1 className="text-3xl md:text-4xl font-bold mb-8">Manage My Events</h1>
 
         {loading ? (
-          <div className="skeleton h-48 w-full rounded-2xl"></div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[1, 2, 3].map((n) => (
+              <div key={n} className="skeleton h-96 w-full rounded-2xl"></div>
+            ))}
+          </div>
         ) : myEvents.length === 0 ? (
           <div className="bg-base-200 rounded-2xl border border-primary/20 p-8 text-center opacity-80">
             You have not created any events yet.
           </div>
         ) : (
-          <div className="overflow-x-auto bg-base-200 rounded-2xl border border-primary/20">
-            <table className="table">
-              <thead>
-                <tr>
-                  <th>Title</th>
-                  <th>Type</th>
-                  <th>Location</th>
-                  <th>Date</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {myEvents
-                  .filter((ev) => ev && ev._id)
-                  .map((ev) => (
-                    <tr key={ev._id}>
-                      <td className="font-semibold">{ev.title}</td>
-                      <td>
-                        <span className="badge badge-primary badge-sm">{ev.eventType}</span>
-                      </td>
-                      <td>{ev.location}</td>
-                      <td>{ev.eventDate}</td>
-                      <td className="flex gap-2">
-                        <button onClick={() => setEditingEvent(ev)} className="btn btn-xs btn-primary">
-                          Update
-                        </button>
-                        <button onClick={() => handleDelete(ev._id)} className="btn btn-xs btn-error">
-                          Delete
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-              </tbody>
-            </table>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {myEvents
+              .filter((ev) => ev && ev._id)
+              .map((ev) => (
+                <div
+                  key={ev._id}
+                  className="card bg-base-200 border border-primary/20 rounded-2xl overflow-hidden flex flex-col justify-between"
+                >
+                  <div>
+                    <figure className="h-48 w-full overflow-hidden">
+                      <img
+                        src={ev.thumbnail}
+                        alt={ev.title}
+                        className="w-full h-full object-cover"
+                      />
+                    </figure>
+                    <div className="p-5 space-y-2">
+                      <span className="badge badge-primary badge-sm">{ev.eventType}</span>
+                      <h2 className="text-xl font-bold line-clamp-1">{ev.title}</h2>
+                      <p className="text-sm opacity-80">{ev.location}</p>
+                      <p className="text-sm opacity-80">{ev.eventDate}</p>
+                    </div>
+                  </div>
+
+                  <div className="p-5 pt-0 flex gap-3">
+                    <button
+                      onClick={() => setEditingEvent(ev)}
+                      className="btn btn-sm btn-primary flex-1"
+                    >
+                      Update
+                    </button>
+                    <button
+                      onClick={() => handleDelete(ev._id)}
+                      className="btn btn-sm btn-error flex-1"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                </div>
+              ))}
           </div>
         )}
 
