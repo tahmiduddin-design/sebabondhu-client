@@ -64,6 +64,13 @@ export default function Navbar() {
         <ul className="menu menu-horizontal px-1 font-medium gap-2">
           <li><Link href="/">Home</Link></li>
           <li><Link href="/upcoming-events">Upcoming Events</Link></li>
+          {session?.user && (
+            <>
+              <li><Link href="/create-event">Create Event</Link></li>
+              <li><Link href="/manage-events">Manage Events</Link></li>
+              <li><Link href="/joined-events">Joined Events</Link></li>
+            </>
+          )}
         </ul>
       </div>
 
@@ -96,11 +103,11 @@ export default function Navbar() {
                 tabIndex={0}
                 className="menu menu-sm dropdown-content bg-base-200 rounded-box z-[1] mt-3 w-52 p-2 shadow-xl border border-primary/20"
               >
-                <li><Link href="/create-event">Create Event</Link></li>
-                <li><Link href="/manage-events">Manage Events</Link></li>
-                <li><Link href="/joined-events">Joined Events</Link></li>
                 <li><Link href="/profile">My Profile</Link></li>
                 <li className="md:hidden"><Link href="/upcoming-events">Upcoming Events</Link></li>
+                <li className="md:hidden"><Link href="/create-event">Create Event</Link></li>
+                <li className="md:hidden"><Link href="/manage-events">Manage Events</Link></li>
+                <li className="md:hidden"><Link href="/joined-events">Joined Events</Link></li>
               </ul>
             </div>
             <button onClick={handleLogout} className="btn btn-outline btn-primary btn-sm rounded-full">
